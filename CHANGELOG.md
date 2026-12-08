@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+- **`openturns-parallel-function`**: Created a skill for accelerating `PythonFunction` evaluations in OpenTURNS:
+  - Multiprocessing parallel evaluation using `n_cpus` across worker processes (`multiprocessing.Pool`).
+  - Vectorized sample evaluation using `func_sample` with zero-copy NumPy buffers.
+  - Chunked parallel evaluation combining `func_sample` and `n_cpus`.
+  - Finite-difference gradient acceleration and performance gains for downstream gradient-based algorithms (FORM/SORM, parameter calibration, non-linear optimization).
+  - Guidelines on IPC overhead, pickling constraints, buffer proxy objects, and `if __name__ == '__main__':` guards.
+  - Companion demonstration and benchmarking script on 8 CPUs with dynamic stopping criterion and non-overlapping vertical dual plot: `skills/openturns-parallel-function/scripts/benchmark_parallel_function.py`.
+
 ## [1.0.0] - 2026-11-26
 
 ### Added
