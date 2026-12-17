@@ -11,6 +11,7 @@ A quick start guide to the `Point` and `Sample` classes
 # We present the principles behind these classes and the way to create and use these objects.
 # We show how to extract a row or a column with the slicing operator.
 # We show how these objects interact with Python variables and with the Numpy module.
+# We show how to perform arithmetic operations and compute error metrics (MSE, RMSE) between samples natively.
 
 # %%
 # Introduction
@@ -23,9 +24,10 @@ A quick start guide to the `Point` and `Sample` classes
 #
 
 # %%
+import math
+
 import numpy as np
 import openturns as ot
-
 
 # %%
 # The `Point` class
@@ -373,3 +375,40 @@ sample
 # static method.
 sample = ot.Sample.BuildFromPoint([ui for ui in u])
 sample
+
+# %%
+# Arithmetic operations and error metrics (MSE, RMSE)
+# ---------------------------------------------------
+#
+# OpenTURNS provides native vector arithmetic on :class:`~openturns.Sample` objects
+# of matching size and dimension. The operations are evaluated directly in C++
+# without Python loop overhead and without converting to NumPy arrays.
+
+# %%
+# Let us generate two 1D samples of size :math:`n = 100`:
+# a reference sample and an approximation sample with small additive noise.
+size = 100
+reference = ot.Normal(0.0, 1.0).getSample(size)
+noise = ot.Normal(0.0, 0.1).getSample(size)
+approx = reference + noise
+
+# %%
+# We compute the residual sample using the `-` operator.
+residuals = reference - approx
+print("First 3 residuals:\n", residuals[:3])
+
+# %%
+# The Mean Squared Error (MSE) corresponds to the second raw moment of the residuals:
+#
+# .. math::
+#
+#     \text{MSE} = \frac{1}{n} \sum_{i=1}^n (y_i - \hat{y}_i)^2 = \widehat{m}^{(2)}
+#
+# We compute it natively in C++ with :meth:`~openturns.Sample.computeRawMoment`:
+mse = residuals.computeRawMoment(2)
+print("MSE:", mse)
+
+# %%
+# The Root Mean Squared Error (RMSE) is obtained by taking the square root of the MSE:
+rmse = math.sqrt(mse[0])
+print("RMSE:", rmse)

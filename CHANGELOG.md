@@ -7,6 +7,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Unreleased]
 
 ### Added
+- **`openturns-point-sample`**:
+  - Documented native C++ sample arithmetic (`+`, `-`, `*`, `/`) between `ot.Sample` instances.
+  - Added efficient MSE and RMSE metric computation via `residuals = s1 - s2` and `residuals.computeRawMoment(2)` without NumPy conversion or Python loops.
+  - Explained why `computeRawMoment(2)` is preferred over `ot.MetaModelValidation` for generic sample comparison (no metamodel assumptions, works on constant samples, avoids $R^2$ crash).
+  - Updated companion demonstration script `skills/openturns-point-sample/scripts/plot_quick_start_point_and_sample.py` with executable examples.
 - **`openturns-parallel-function`**: Created a skill for accelerating `PythonFunction` evaluations in OpenTURNS:
   - Multiprocessing parallel evaluation using `n_cpus` across worker processes (`multiprocessing.Pool`).
   - Vectorized sample evaluation using `func_sample` with zero-copy NumPy buffers.
