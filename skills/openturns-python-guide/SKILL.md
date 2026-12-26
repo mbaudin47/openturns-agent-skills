@@ -64,6 +64,12 @@ Represents a collection of real vectors (2D data matrix).
 * **Symbolic Functions:** Use `ot.SymbolicFunction(["x0", "x1"], ["1 + x0 + x1"])` for analytical models.
 * **Linear Combinations:** Use `ot.VectorLinearCombinationFunction` to combine basis functions with coefficients.
 * **Python Functions:** Wrap custom Python code with `ot.PythonFunction(nb_inputs, nb_outputs, py_func)` or inherit from `ot.OpenTURNSPythonFunction`. Pass custom functions directly without redundant wrapper lambdas.
+* **Analytical Gradient & Hessian in `PythonFunction`:**
+  * Supply exact derivatives via `ot.PythonFunction(nb_inputs, nb_outputs, py_func, gradient=my_gradient, hessian=my_hessian)`.
+  * **Strict Return Type Rule (OpenTURNS 1.27 & 1.28+ compatible):** The callback `my_gradient(x)` **must return a native 2D Python list of floats** of dimensions $n_{\text{in}} \times n_{\text{out}}$ (e.g., `[[dy0dx0], [dy0dx1]]` for 2 inputs and 1 output).
+  * **Do NOT return `ot.Matrix` inside `my_gradient(x)`:** In OpenTURNS 1.28+, C++ SWIG strictly validates sequences with `PySequence_Check`. Returning `ot.Matrix` raises `TypeError: InvalidArgumentException : Output value for OpenTURNSPythonFunction._gradient() method is not a 2-d float sequence object (list, tuple, etc.)`.
+  * **Do NOT use `np.array`:** Introducing NumPy inside gradient callbacks adds unnecessary import and allocation overhead. OpenTURNS natively converts Python nested lists into C++ matrices.
+  * **Matrix Operations & Transposition:** If you need to inspect or transpose the gradient as an `ot.Matrix`, call `g.gradient(x).transpose()` on the `PythonFunction` wrapper object, **not** on the internal Python callback `my_gradient(x)`.
 * **Caching:** Wrap expensive functions with `ot.MemoizeFunction(g_function)` to cache evaluations and avoid redundant execution.
 * **Parametric Models:** Use `ot.ParametricFunction(g_function, calibrated_indices, theta_prior)` to fix or calibrate parameters.
 
@@ -183,7 +189,9 @@ OpenTURNS includes native graphing capabilities using `ot.Graph` and `openturns.
 
 ## Pitfalls and Gotchas
 
-* **Avoid Unnecessary NumPy Conversions:** Converting `ot.Sample` or `ot.Point` back and forth with `np.array` discards C++ optimized linear algebra methods.
+* **Avoid Unnecessary NumPy Conversions:** Converting `ot.Sample` or `ot.Point` back and forth with `np.array` discards C++ optimized linear algebra methods. Never use `import numpy as np` inside evaluation, gradient, or hessian callbacks.
+* **Gradient Callback Return Type (OpenTURNS 1.28+ Compatibility):** Always return a native 2D Python list of floats `[[...], [...]]` (size $n_{\text{in}} \times n_{\text{out}}$) from Python gradient callbacks. Do not return `ot.Matrix` (raises `TypeError: InvalidArgumentException` in OpenTURNS 1.28+) and do not use `np.array`.
+* **Finite Difference Breakdown at Extreme Scales:** Default finite difference gradient step sizes ($\approx 10^{-5}$) lead to severe loss of significance (only 1 to 3 valid bits) when input variables have extreme scales (e.g. $\mu \sim 10^{-12}$). When modeling physical phenomena at microscopic or astronomical scales, either provide the analytical gradient via `gradient=` or explicitly configure a step vector with `ot.CenteredFiniteDifferenceGradient(ot.ConstantStep(step_point), g.getEvaluation())`.
 * **Use Correct Parameterization Constructors:** Avoid manually solving moment equations for distributions when built-in parameterization classes exist (e.g. `ot.LogNormalMuSigma`).
 * **Use `Sample.ImportFromCSVFile` for Datasets:** When loading structured tables into OpenTURNS, use `ot.Sample.ImportFromCSVFile()` to preserve column headers.
 * **Legend Formatting:** Use `setLegendCorner()` or `legend_kw` in `otv.View` to prevent legends from obscuring plot data.

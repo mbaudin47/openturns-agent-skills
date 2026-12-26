@@ -6,7 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.28.0] - 2026-12-26
+
 ### Added
+- **Target Versioning (OpenTURNS 1.28)**:
+  - Updated target version to OpenTURNS 1.28 while maintaining backward compatibility with OpenTURNS 1.27.
+- **`openturns-python-guide`**:
+  - Documented analytical gradient and hessian callbacks in `ot.PythonFunction`.
+  - Added strict return type rule for OpenTURNS 1.28+ C++ SWIG compatibility: gradient callbacks must return a native 2D Python list of floats of dimensions $n_{\text{in}} \times n_{\text{out}}$ (e.g. `[[dy0dx0], [dy0dx1]]`).
+  - Added warning against returning `ot.Matrix` directly in callbacks (raises `TypeError: InvalidArgumentException` in OpenTURNS 1.28+).
+  - Clarified that `.transpose()` is available on `g.gradient(x)` (native `ot.Matrix`), eliminating any need for `np.array`.
+  - Warned against using `np.array` or `import numpy as np` inside evaluation and derivative callbacks.
+  - Documented finite difference gradient accuracy breakdown and loss of significance at extreme input scales ($10^{-12}$).
+- **`openturns-sensitivity-analysis`**:
+  - Added Section 4 on local sensitivity analysis and first-order variance decomposition via `ot.TaylorExpansionMoments`.
+  - Documented importance factors extraction (`getImportanceFactors()`) and native pie chart visualization (`drawImportanceFactors()`).
+  - Emphasized the critical importance of exact analytical gradients for Taylor variance decomposition under ill-scaled inputs.
 - **`openturns-point-sample`**:
   - Documented native C++ sample arithmetic (`+`, `-`, `*`, `/`) between `ot.Sample` instances.
   - Added efficient MSE and RMSE metric computation via `residuals = s1 - s2` and `residuals.computeRawMoment(2)` without NumPy conversion or Python loops.
