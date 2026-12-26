@@ -1,16 +1,16 @@
 # openturns-agent-skills
 
-[![OpenTURNS Version](https://img.shields.io/badge/OpenTURNS-1.27-blue.svg)](https://openturns.github.io/)
+[![OpenTURNS Version](https://img.shields.io/badge/OpenTURNS-1.28-blue.svg)](https://openturns.github.io/)
 
-A collection of custom skills for CLI assistants (Gemini CLI, etc.) focused on **OpenTURNS (target version: 1.27)**, Uncertainty Quantification (UQ), and scientific computing.
+A collection of custom skills for CLI assistants (Gemini CLI, etc.) focused on **OpenTURNS (target version: 1.28)**, Uncertainty Quantification (UQ), and scientific computing.
 
 ---
 
 ## 🎯 Target Version
 
-All skills and companion scripts in this repository are developed, tested, and validated against **OpenTURNS 1.27**.
+All skills and companion scripts in this repository are developed, tested, and validated against **OpenTURNS 1.28** (while maintaining backward compatibility with OpenTURNS 1.27).
 
-When newer features or syntax changes are discussed (such as upcoming OpenTURNS 1.28+ APIs), skills provide version-safe fallback patterns to guarantee execution under OpenTURNS 1.27.
+Idiomatic patterns (such as native Python 2D sequence return types for `PythonFunction` analytical gradients) ensure strict compliance with OpenTURNS 1.28+ C++ SWIG requirements.
 
 ---
 
@@ -25,7 +25,7 @@ When newer features or syntax changes are discussed (such as upcoming OpenTURNS 
 | **[`openturns-kriging`](skills/openturns-kriging/)** | Gaussian Process Regression / Kriging surrogate models: covariance kernels, trend basis, hyperparameter optimization, conditional variance, and validation ($R^2$). |
 | **[`openturns-calibration`](skills/openturns-calibration/)** | Model parameter calibration and inverse problems: non-linear least squares, Gaussian MAP calibration, and Bayesian MCMC sampling (`RandomWalkMetropolisHastings`). |
 | **[`openturns-reliability`](skills/openturns-reliability/)** | Rare event failure probability estimation: FORM, SORM, Subset Sampling, and Monte Carlo simulation algorithms. |
-| **[`openturns-sensitivity-analysis`](skills/openturns-sensitivity-analysis/)** | Global sensitivity analysis: first-order, second-order, and total Sobol' indices (Saltelli, Martinez, Jansen, Mauntz-Kucherenko, PCE-based Sobol). |
+| **[`openturns-sensitivity-analysis`](skills/openturns-sensitivity-analysis/)** | Global and local sensitivity analysis: first-order, second-order, and total Sobol' indices (Saltelli, Martinez, Jansen, Mauntz-Kucherenko, PCE-based Sobol), and Taylor expansion importance factors (`TaylorExpansionMoments`). |
 | **[`openturns-functional-chaos`](skills/openturns-functional-chaos/)** | Polynomial Chaos Expansion (PCE) surrogate modeling using the high-level `FunctionalChaosAlgorithm`. |
 | **[`openturns-pce-least-squares`](skills/openturns-pce-least-squares/)** | Low-level construction of Polynomial Chaos Expansion coefficients via direct least-squares methods (`LeastSquaresMethod`). |
 | **[`openturns-pce-integration`](skills/openturns-pce-integration/)** | Low-level estimation of Polynomial Chaos Expansion coefficients via numerical integration and quadrature schemes. |
