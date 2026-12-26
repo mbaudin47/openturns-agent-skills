@@ -31,6 +31,7 @@ When newer features or syntax changes are discussed (such as upcoming OpenTURNS 
 | **[`openturns-pce-integration`](skills/openturns-pce-integration/)** | Low-level estimation of Polynomial Chaos Expansion coefficients via numerical integration and quadrature schemes. |
 | **[`openturns-splitters`](skills/openturns-splitters/)** | Cross-validation and dataset splitting utilities using `KFoldSplitter` and `LeaveOneOutSplitter`. |
 | **[`openturns-benchmark`](skills/openturns-benchmark/)** | Benchmarking CPU elapsed time vs sample size with logarithmic scaling, maximum execution time criteria, and native performance plots. |
+| **[`openturns-parallel-function`](skills/openturns-parallel-function/)** | Accelerate `PythonFunction` evaluations using multiprocessing parallelization (`n_cpus`), vectorized sample evaluation (`func_sample` with NumPy), and chunked parallel execution. |
 
 ---
 
